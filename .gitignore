@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+
+# Xray 核心二进制与 geo 数据（自己下载，不进仓库）
+src/cores/
+
+# 真实节点配置（模板是 input/config.example.txt）
+input/config.txt
+
+# 运行生成
+logs/
+results/
+output/

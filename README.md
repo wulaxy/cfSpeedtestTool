@@ -1,5 +1,4 @@
-[README.md](https://github.com/user-attachments/files/28664410/README.md)
-# CF_Speedtest_Tool — Cloudflare IP 测速工具
+# cfSpeedtestTool — Cloudflare IP 优选测速工具
 
 **作者：[wulaxy](https://github.com/wulaxy)**
 
@@ -29,11 +28,12 @@ input/ip.txt     (IP 列表)  ──┤──→ 逐 IP 生成 Xray 配置 → �
 
 ```
 ├── input/
-│   ├── config.txt          # 节点配置（VLESS 链接）+ 测速参数
+│   ├── config.example.txt  # 配置模板，复制为 config.txt 后填自己的节点
+│   ├── config.txt          # 你的节点配置（不进仓库）
 │   └── ip.txt              # 待测 IP 列表（每行一个）
 ├── src/
 │   ├── speedtest.py        # 主程序
-│   └── cores/              # Xray 核心（各平台）
+│   └── cores/              # Xray 核心（自己下载放进来，不进仓库）
 │       ├── Xray-linux-64/
 │       ├── Xray-linux-arm64-v8a/
 │       └── Xray-windows-64/
@@ -52,7 +52,20 @@ input/ip.txt     (IP 列表)  ──┤──→ 逐 IP 生成 Xray 配置 → �
 ├── README.md
 └── .gitignore
 ```
-不想要那么多核心，可以删了
+---
+
+## 准备 Xray 核心（仓库里没有，要自己下）
+
+核心二进制太大，不放仓库。去 [XTLS/Xray-core 官方 Release](https://github.com/XTLS/Xray-core/releases) 下对应平台的包，解压后按这个目录放：
+
+```
+src/cores/Xray-windows-64/xray.exe      # Windows x64
+src/cores/Xray-linux-64/xray            # Linux x64
+src/cores/Xray-linux-arm64-v8a/xray     # Linux arm64
+```
+
+geoip.dat / geosite.dat 跟核心放同一目录（Release 包里都有）。只下你用的那个平台就行。也可以用环境变量 `CF_XRAY_CORE` 直接指向你已有的 xray 路径。
+
 ---
 
 ## 快速开始
@@ -83,7 +96,7 @@ sh launchers/linux/start-linux-arm64.sh
 
 ## 配置说明
 
-所有配置集中在 `input/` 目录下的两个文件中。
+所有配置集中在 `input/` 目录。先把 `input/config.example.txt` 复制一份改名 `input/config.txt`，再填自己的节点；`config.txt` 已被 .gitignore 排除，不会进仓库。
 
 ### 1. 节点 + 测速参数 (`input/config.txt`)
 
@@ -227,7 +240,7 @@ IP:Port	速度(MB/s)	耗时(s)	下载量	状态
 
 ## 注意事项
 
-- **Xray 核心**：位于 `src/cores/`，来自 [XTLS/Xray-core](https://github.com/XTLS/Xray-core)，遵循其开源许可
+- **Xray 核心**：自己从 [XTLS/Xray-core 官方 Release](https://github.com/XTLS/Xray-core/releases) 下载放 `src/cores/<平台>/`，遵循其开源许可
 - **系统要求**：Python 3.8+，支持 Linux / Windows
 - **端口冲突**：默认 `10808` 端口，可在 `config.txt` 中修改
 - **运行方式**：启动器会自动设置环境变量，也可直接运行 `python3 -u src/speedtest.py`
